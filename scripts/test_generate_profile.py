@@ -57,6 +57,19 @@ class ActivitySummaryTests(unittest.TestCase):
 
 
 class SvgGenerationTests(unittest.TestCase):
+    def test_banner_uses_the_public_github_avatar_url(self) -> None:
+        profile_config = profile.load_config(
+            Path(__file__).resolve().parents[1] / "config" / "profile.json"
+        )
+
+        document = profile.make_banner(profile_config)
+        root = ET.fromstring(document)
+        image = root.find("{http://www.w3.org/2000/svg}image")
+
+        self.assertIsNotNone(image)
+        self.assertEqual(image.get("href"), profile_config["avatar_url"])
+        self.assertNotIn("data:image/", document)
+
     def test_generated_svg_is_well_formed_and_reduced_motion_is_supported(self) -> None:
         document = profile.make_contributions(
             {
