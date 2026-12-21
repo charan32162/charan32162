@@ -12,7 +12,9 @@
   &nbsp;·&nbsp;
   <a href="https://pasupuleticharanraj.github.io/Charanraj_Resume.pdf">Resume</a>
   &nbsp;·&nbsp;
-  <a href="mailto:pasupuleticharan1234@gmail.com">Contact</a>
+  <a href="mailto:pasupuleticharan1234@gmail.com">Email</a>
+  &nbsp;·&nbsp;
+  <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=pasupuleticharan1234%40gmail.com">Gmail</a>
 </p>
 
 <p align="center">

@@ -679,7 +679,9 @@ def markdown_readme(profile: dict[str, Any]) -> str:
   &nbsp;·&nbsp;
   <a href="{escape(profile["resume"])}">Resume</a>
   &nbsp;·&nbsp;
-  <a href="mailto:{escape(profile["contact_email"])}">Contact</a>
+  <a href="mailto:{escape(profile["contact_email"])}">Email</a>
+  &nbsp;·&nbsp;
+  <a href="{escape(profile["gmail_compose_url"])}">Gmail</a>
 </p>
 
 <p align="center">

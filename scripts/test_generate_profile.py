@@ -163,6 +163,16 @@ class ProfileContentTests(unittest.TestCase):
         self.assertIn(f'href="{self.profile["linkedin"]}"', readme)
         self.assertIn(f'href="{self.profile["resume"]}"', readme)
         self.assertIn(f'href="mailto:{self.profile["contact_email"]}"', readme)
+        self.assertIn(
+            'href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=pasupuleticharan1234%40gmail.com"',
+            readme,
+        )
+        self.assertIn(">Email</a>", readme)
+        self.assertIn(">Gmail</a>", readme)
+        self.assertNotIn(">Contact</a>", readme)
+        link_labels = ["GitHub", "Portfolio", "LinkedIn", "Resume", "Email", "Gmail"]
+        link_positions = [readme.index(f">{label}</a>") for label in link_labels]
+        self.assertEqual(link_positions, sorted(link_positions))
         self.assertIn(f'alt="Introduction: {self.profile["about"]} Availability: {self.profile["availability"]}"', readme)
         self.assertIn(
             "<strong>Career focus:</strong> " + " · ".join(self.profile["career_interests"]),
