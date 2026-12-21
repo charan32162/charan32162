@@ -46,7 +46,7 @@
   <circle cx="963" cy="177" r="114" fill="#0D1117" stroke="#4EA1FF" stroke-width="2"/>
   <circle cx="963" cy="177" r="105" fill="none" stroke="#55E6E0" stroke-opacity=".65" stroke-width="1"/>
   <clipPath id="avatar-clip"><circle cx="963" cy="177" r="98"/></clipPath>
-  <image x="865" y="79" width="196" height="196" preserveAspectRatio="xMidYMid slice" clip-path="url(#avatar-clip)" href="https://avatars.githubusercontent.com/u/159230977?v=4" xlink:href="https://avatars.githubusercontent.com/u/159230977?v=4"/>
+  <image x="865" y="79" width="196" height="196" preserveAspectRatio="xMidYMid slice" clip-path="url(#avatar-clip)" href="https://raw.githubusercontent.com/charan32162/charan32162/main/assets/avatar.jpg" xlink:href="https://raw.githubusercontent.com/charan32162/charan32162/main/assets/avatar.jpg"/>
   <circle class="pulse" cx="1075" cy="96" r="6" fill="#55E6E0"/>
   <circle class="pulse" cx="850" cy="255" r="4" fill="#4EA1FF"/>
   <text x="963" y="324" font-size="11" fill="#9BAEC2" font-weight="600" text-anchor="middle" class="mono" letter-spacing="1.2">CS GRADUATE  /  SOFTWARE  /  IT</text>

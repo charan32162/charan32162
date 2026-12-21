@@ -67,7 +67,11 @@ class SvgGenerationTests(unittest.TestCase):
         image = root.find("{http://www.w3.org/2000/svg}image")
 
         self.assertIsNotNone(image)
-        self.assertEqual(image.get("href"), profile_config["avatar_url"])
+        expected_avatar = (
+            f'https://raw.githubusercontent.com/{profile_config["username"]}/'
+            f'{profile_config["username"]}/main/assets/avatar.jpg'
+        )
+        self.assertEqual(image.get("href"), expected_avatar)
         self.assertNotIn("data:image/", document)
 
     def test_generated_svg_is_well_formed_and_reduced_motion_is_supported(self) -> None:

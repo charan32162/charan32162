@@ -89,6 +89,24 @@ def request_json(url: str, token: str, *, payload: dict[str, Any] | None = None)
         raise RuntimeError(f"GitHub API request failed for {url}: {error.reason}") from error
 
 
+def request_bytes(url: str, token: str = "") -> tuple[bytes, str]:
+    headers = {"Accept": "image/*", "User-Agent": USER_AGENT}
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+    request = urllib.request.Request(url, headers=headers)
+    try:
+        with urllib.request.urlopen(request, timeout=30) as response:
+            data = response.read(3 * 1024 * 1024 + 1)
+            if len(data) > 3 * 1024 * 1024:
+                raise RuntimeError("The profile image exceeded the 3 MiB safety limit.")
+            content_type = response.headers.get_content_type()
+            if not content_type.startswith("image/"):
+                raise RuntimeError(f"GitHub returned an unexpected profile image type: {content_type}")
+            return data, content_type
+    except (urllib.error.HTTPError, urllib.error.URLError) as error:
+        raise RuntimeError(f"Could not retrieve the public GitHub profile image: {error}") from error
+
+
 def fetch_user_data(username: str, token: str, today: date) -> dict[str, Any]:
     user = request_json(f"{API}/users/{urllib.parse.quote(username)}", token)
     repositories: list[dict[str, Any]] = []
@@ -317,6 +335,10 @@ def wrap_svg_text(
 
 def make_banner(profile: dict[str, Any]) -> str:
     name = escape(profile["name"])
+    avatar_url = (
+        f'https://raw.githubusercontent.com/{urllib.parse.quote(profile["username"])}/'
+        f'{urllib.parse.quote(profile["username"])}/main/assets/avatar.jpg'
+    )
     body = f"""<rect width="1200" height="360" rx="24" fill="url(#bg)"/>
   <rect width="1200" height="360" rx="24" fill="url(#grid)"/>
   <path d="M0 302H500L558 244H735" fill="none" stroke="{THEME['blue']}" stroke-opacity=".35"/>
@@ -343,7 +365,7 @@ def make_banner(profile: dict[str, Any]) -> str:
   <circle cx="963" cy="177" r="114" fill="{THEME['bg']}" stroke="{THEME['blue']}" stroke-width="2"/>
   <circle cx="963" cy="177" r="105" fill="none" stroke="{THEME['cyan']}" stroke-opacity=".65" stroke-width="1"/>
   <clipPath id="avatar-clip"><circle cx="963" cy="177" r="98"/></clipPath>
-  <image x="865" y="79" width="196" height="196" preserveAspectRatio="xMidYMid slice" clip-path="url(#avatar-clip)" href="{escape(profile["avatar_url"])}" xlink:href="{escape(profile["avatar_url"])}"/>
+  <image x="865" y="79" width="196" height="196" preserveAspectRatio="xMidYMid slice" clip-path="url(#avatar-clip)" href="{escape(avatar_url)}" xlink:href="{escape(avatar_url)}"/>
   <circle class="pulse" cx="1075" cy="96" r="6" fill="{THEME['cyan']}"/>
   <circle class="pulse" cx="850" cy="255" r="4" fill="{THEME['blue']}"/>
   {text(963, 324, "CS GRADUATE  /  SOFTWARE  /  IT", 11, THEME["muted"], 600, 'text-anchor="middle" class="mono" letter-spacing="1.2"')}
@@ -666,8 +688,15 @@ def generate(config_path: Path, output_root: Path, token: str, today: date | Non
     profile = load_config(config_path)
     today = today or datetime.now(timezone.utc).date()
     stats = fetch_user_data(profile["username"], token, today)
+    avatar_bytes, avatar_type = request_bytes(profile["avatar_url"], token)
+    if avatar_type not in {"image/jpeg", "image/png", "image/webp"}:
+        raise RuntimeError(f"Unsupported GitHub profile image type: {avatar_type}")
     assets = output_root / "assets"
+    assets.mkdir(parents=True, exist_ok=True)
+    avatar_path = assets / "avatar.jpg"
+    avatar_path.write_bytes(avatar_bytes)
     outputs: list[Path] = []
+    outputs.append(avatar_path)
     generated = {
         assets / "banner.svg": make_banner(profile),
         assets / "about.svg": make_about(profile),
