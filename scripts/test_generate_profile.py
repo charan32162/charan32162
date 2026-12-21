@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import io
 import sys
+import tempfile
 import unittest
 import xml.etree.ElementTree as ET
 from datetime import date
@@ -85,6 +86,21 @@ class SvgGenerationTests(unittest.TestCase):
         self.assertEqual(root.findall(".//{http://www.w3.org/2000/svg}image"), [])
         self.assertNotIn("data:image/", document)
         self.assertNotIn("avatars.githubusercontent.com", document)
+
+    def test_saved_avatar_preserves_the_portrait_without_account_avatar(self) -> None:
+        profile_config = profile.load_config(
+            Path(__file__).resolve().parents[1] / "config" / "profile.json"
+        )
+        avatar = Image.new("RGB", (16, 16), (50, 80, 120))
+        encoded = io.BytesIO()
+        avatar.save(encoded, format="PNG")
+        original = profile.make_banner(profile_config, encoded.getvalue())
+        with tempfile.TemporaryDirectory() as directory:
+            source = Path(directory) / "portrait.svg"
+            source.write_text(original, encoding="utf-8")
+            saved = profile.load_saved_avatar(source)
+            regenerated = profile.make_banner(profile_config, saved_avatar=saved)
+            self.assertEqual(original, regenerated)
 
     def test_generated_svg_is_well_formed_and_reduced_motion_is_supported(self) -> None:
         document = profile.make_contributions(

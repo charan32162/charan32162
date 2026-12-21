@@ -398,9 +398,27 @@ def vectorize_avatar(avatar_bytes: bytes) -> str:
     )
 
 
-def make_banner(profile: dict[str, Any], avatar_bytes: bytes) -> str:
+def load_saved_avatar(path: Path) -> str:
+    """Read the pinned vector portrait without re-fetching the account avatar."""
+    document = path.read_text(encoding="utf-8")
+    root = ET.fromstring(document)
+    vector = root.find(".//*[@id='avatar-vector']")
+    if vector is None or vector.get("data-resolution") != str(AVATAR_VECTOR_SIZE):
+        raise RuntimeError(f"Missing or incompatible saved banner portrait: {path}")
+    match = re.search(r'<g id="avatar-vector"[^>]*>.*?</g>', document, re.DOTALL)
+    if match is None:
+        raise RuntimeError(f"Could not extract saved banner portrait: {path}")
+    return match.group(0)
+
+
+def make_banner(profile: dict[str, Any], avatar_bytes: bytes | None = None, *, saved_avatar: str | None = None) -> str:
     name = escape(profile["name"])
-    avatar_markup = vectorize_avatar(avatar_bytes)
+    if saved_avatar is not None:
+        avatar_markup = saved_avatar
+    elif avatar_bytes is not None:
+        avatar_markup = vectorize_avatar(avatar_bytes)
+    else:
+        raise ValueError("Banner requires an avatar")
     body = f"""<rect width="1200" height="360" rx="24" fill="url(#bg)"/>
   <rect width="1200" height="360" rx="24" fill="url(#grid)"/>
   <path d="M0 302H500L558 244H735" fill="none" stroke="{THEME['blue']}" stroke-opacity=".35"/>
@@ -752,14 +770,19 @@ def generate(config_path: Path, output_root: Path, token: str, today: date | Non
     profile = load_config(config_path)
     today = today or datetime.now(timezone.utc).date()
     stats = fetch_user_data(profile["username"], token, today)
-    avatar_bytes, avatar_type = request_bytes(profile["avatar_url"], token)
-    if avatar_type not in {"image/jpeg", "image/png", "image/webp"}:
-        raise RuntimeError(f"Unsupported GitHub profile image type: {avatar_type}")
+    avatar_bytes = None
+    saved_avatar = None
+    if profile.get("saved_banner_avatar"):
+        saved_avatar = load_saved_avatar(config_path.parent / profile["saved_banner_avatar"])
+    else:
+        avatar_bytes, avatar_type = request_bytes(profile["avatar_url"], token)
+        if avatar_type not in {"image/jpeg", "image/png", "image/webp"}:
+            raise RuntimeError(f"Unsupported GitHub profile image type: {avatar_type}")
     assets = output_root / "assets"
     assets.mkdir(parents=True, exist_ok=True)
     outputs: list[Path] = []
     generated = {
-        assets / "banner.svg": make_banner(profile, avatar_bytes),
+        assets / "banner.svg": make_banner(profile, avatar_bytes, saved_avatar=saved_avatar),
         assets / "about.svg": make_about(profile),
         assets / "tech-stack.svg": make_tech_stack(profile),
         assets / "stats.svg": make_stats(stats, profile["username"]),
