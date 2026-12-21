@@ -8,68 +8,74 @@
   &nbsp;·&nbsp;
   <a href="https://pasupuleticharanraj.github.io/">Portfolio</a>
   &nbsp;·&nbsp;
-  <a href="https://github.com/charan32162?tab=repositories">Public projects</a>
+  <a href="https://www.linkedin.com/in/pasupuleti-charan-8489bb28a/">LinkedIn</a>
+  &nbsp;·&nbsp;
+  <a href="https://pasupuleticharanraj.github.io/Charanraj_Resume.pdf">Resume</a>
+  &nbsp;·&nbsp;
+  <a href="mailto:pasupuleticharan1234@gmail.com">Contact</a>
 </p>
 
 <p align="center">
-  <strong>Computer Science Graduate | Software Developer | Open to IT Opportunities</strong><br />
-  Passionate about technology, problem-solving, and building practical software solutions.
+  <img src="assets/about.svg" alt="Introduction: 2026 Computer Science graduate building backend software, AI-enabled applications, and data workflows. Open to entry-level software and IT roles. Availability: Open to full-time jobs, graduate programs, trainee positions, and internships." width="100%" />
 </p>
 
-<p align="center">
-  <img src="assets/about.svg" alt="About me: I am a 2026 Computer Science and Engineering graduate from KL University with a CGPA of 9.21/10. I have hands-on project experience in software development, artificial intelligence, backend engineering, web technologies, databases, and cloud fundamentals. I am eager to learn new technologies, contribute to real-world projects, and grow as an IT professional. Career interests: Software Development, AI and Machine Learning, Backend and Full-Stack Development, Data Engineering and Analytics, Cloud and DevOps, Software Testing and Automation, Other entry-level IT opportunities Availability: Open to full-time jobs, graduate programs, trainee positions, and internships." width="100%" />
-</p>
+<p align="center"><strong>Career focus:</strong> Software Development · AI and Machine Learning · Backend and Full-Stack Development · Data Engineering and Analytics · Cloud and DevOps · Software Testing and Automation · Other entry-level IT opportunities</p>
 
-## About me
+## Featured projects
 
-I am a 2026 Computer Science and Engineering graduate from KL University with a CGPA of 9.21/10. I have hands-on project experience in software development, artificial intelligence, backend engineering, web technologies, databases, and cloud fundamentals. I am eager to learn new technologies, contribute to real-world projects, and grow as an IT professional.
+[![TasteAI project card: A local-first FastAPI app pairing deterministic, preference-aware recommendations with optional, evidence-grounded AI.](assets/projects/tasteai.svg)](https://github.com/charan32162/TasteAI)
 
-### Career interests
+[![RootLens project card: A backend platform that correlates operational signals and investigates incidents through bounded, auditable workflows.](assets/projects/rootlens.svg)](https://github.com/charan32162/RootLens)
 
-- Software Development
-- AI and Machine Learning
-- Backend and Full-Stack Development
-- Data Engineering and Analytics
-- Cloud and DevOps
-- Software Testing and Automation
-- Other entry-level IT opportunities
+[![FormaData project card: A CSV mapping and cleanup workflow where AI suggests mappings, a person approves them, and deterministic Python transforms rows.](assets/projects/formadata.svg)](https://github.com/charan32162/FormaData)
 
-**Availability:** Open to full-time jobs, graduate programs, trainee positions, and internships.
+### [TasteAI](https://github.com/charan32162/TasteAI)
+
+**Problem:** Food recommendations can miss personal taste, dietary limits, budgets, or trustworthy menu evidence.<br>
+**Solution:** A local-first FastAPI app pairing deterministic, preference-aware recommendations with optional, evidence-grounded AI.<br>
+**Engineering wins:** Hard dietary and budget constraints before ranking · Approved menu evidence with provenance and freshness checks · Typed, bounded agent flow; providers disabled by default<br>
+**Stack:** Python · FastAPI · Pydantic · SQLAlchemy · SQLite / PostgreSQL<br>
+**Evidence and limits:** Main CI at HEAD failed (2026-12-18; logs unavailable); docs list an offline unit/evaluation suite. Adapters use mocks, not live services.
+
+### [RootLens](https://github.com/charan32162/RootLens)
+
+**Problem:** On-call teams must correlate disconnected alerts under pressure, while unsafe auto-fixes can worsen outages.<br>
+**Solution:** A backend platform that correlates operational signals and investigates incidents through bounded, auditable workflows.<br>
+**Engineering wins:** Transactional outbox and Redis Streams with fenced leases · Risk-policy checks and human approval for risky actions · Health verification with hash-chained audit records<br>
+**Stack:** Python · FastAPI · PostgreSQL · Redis Streams · Docker<br>
+**Evidence and limits:** Main CI at HEAD passed (2026-12-01); docs report 295 unit tests and 58 earlier integration tests. Model and remediation are simulated.
+
+### [FormaData](https://github.com/charan32162/FormaData)
+
+**Problem:** Supplier CSVs vary in headers, formats, and data quality; silent guesses can corrupt exports.<br>
+**Solution:** A CSV mapping and cleanup workflow where AI suggests mappings, a person approves them, and deterministic Python transforms rows.<br>
+**Engineering wins:** Bounded CSV profiling and human-reviewed mappings · Deterministic cleaning with row-level quarantine · Clean exports plus validation and quarantine reports<br>
+**Stack:** React · TypeScript · Vite · FastAPI · Pydantic · pandas<br>
+**Evidence and limits:** Main CI at HEAD passed (2026-12-06); docs report 74 tests, 30/30 mappings, 6/6 synthetic sets, 30/30 transformations. Not production-deployed.
+
+## Skills
 
 <p align="center">
   <img src="assets/tech-stack.svg" alt="Technical skills and tools across programming languages, AI, backend, data, frontend, cloud and development tooling" width="100%" />
 </p>
 
-## Selected work
+## Education & credentials
 
-[![TasteAI project card](assets/projects/tasteai.svg)](https://github.com/charan32162/TasteAI)
+**B.Tech in Computer Science and Engineering** — KL University (2022–2026) · **CGPA 9.21 / 10**
 
-[![RootLens project card](assets/projects/rootlens.svg)](https://github.com/charan32162/RootLens)
+### Certifications
 
-[![FormaData project card](assets/projects/formadata.svg)](https://github.com/charan32162/FormaData)
+- AWS Certified Cloud Practitioner
+- Salesforce Certified AI Associate
+- Oracle Cloud Infrastructure 2024 Generative AI Certified Professional
+- Red Hat Certified Enterprise Application Developer
+- Aviatrix Certified Engineer — Multicloud Network Associate
 
-### [TasteAI](https://github.com/charan32162/TasteAI)
+### Training
 
-A local-first FastAPI app pairing deterministic, preference-aware recommendations with optional, evidence-grounded AI.
+- Wipro TalentNext — Java Full Stack
 
-**Architecture:** FastAPI · Pydantic · SQLAlchemy · SQLite / PostgreSQL<br>
-**Evidence and limits:** Local-first MVP; optional AI/provider adapters are tested with mocks, not live services.
-
-### [RootLens](https://github.com/charan32162/RootLens)
-
-A backend platform that correlates operational signals and investigates incidents through bounded, auditable workflows.
-
-**Architecture:** Python · FastAPI · PostgreSQL · Redis Streams · Docker<br>
-**Evidence and limits:** Reported: 295 unit tests passed; 58 integration tests passed in earlier stages; no live model evaluation.
-
-### [FormaData](https://github.com/charan32162/FormaData)
-
-A CSV mapping and cleanup workflow where AI suggests mappings, a person approves them, and deterministic Python transforms rows.
-
-**Architecture:** React · TypeScript · Vite · FastAPI · Pydantic · pandas<br>
-**Evidence and limits:** Offline mock: 30/30 mapping fields, 6/6 datasets, 30/30 transformed fields; synthetic only, not a real-model result.
-
-## GitHub activity
+## GitHub statistics & recent activity
 
 <p align="center">
   <img src="assets/stats.svg" alt="Live GitHub profile statistics with metric scope and time period" width="100%" />
@@ -87,17 +93,8 @@ A CSV mapping and cleanup workflow where AI suggests mappings, a person approves
   <img src="assets/activity.svg" alt="Recent public GitHub activity for the past 14 days" width="100%" />
 </p>
 
-## Certifications & training
-
-- AWS Certified Cloud Practitioner
-- Salesforce Certified AI Associate
-- Oracle Cloud Infrastructure 2024 Generative AI Certified Professional
-- Red Hat Certified Enterprise Application Developer
-- Aviatrix Certified Engineer — Multicloud Network Associate
-- Wipro TalentNext — Java Full Stack
+<sub>Metrics are generated from GitHub's REST and GraphQL APIs. Contribution totals and streaks cover the trailing 365 days; recent events cover the prior 14 days. Language shares use source bytes from owned public non-fork repositories. Data refreshes daily and can be refreshed manually with GitHub Actions.</sub>
 
 <p align="center">
   <img src="assets/footer.svg" alt="Open to entry-level IT opportunities, exciting projects, and professional collaboration." width="100%" />
 </p>
-
-<sub>Metrics are generated from GitHub's REST and GraphQL APIs. Contribution totals and streaks cover the trailing 365 days; recent events cover the prior 14 days. Language shares use source bytes from owned public non-fork repositories. Data refreshes daily and can be refreshed manually with GitHub Actions.</sub>

@@ -3,7 +3,7 @@
   "name": "Pasupuleti Charanraj",
   "headline": "Computer Science Graduate | Software Developer | Open to IT Opportunities",
   "tagline": "Passionate about technology, problem-solving, and building practical software solutions.",
-  "about": "I am a 2026 Computer Science and Engineering graduate from KL University with a CGPA of 9.21/10. I have hands-on project experience in software development, artificial intelligence, backend engineering, web technologies, databases, and cloud fundamentals. I am eager to learn new technologies, contribute to real-world projects, and grow as an IT professional.",
+  "about": "2026 Computer Science graduate building backend software, AI-enabled applications, and data workflows. Open to entry-level software and IT roles.",
   "career_interests": [
     "Software Development",
     "AI and Machine Learning",
@@ -17,6 +17,9 @@
   "availability": "Open to full-time jobs, graduate programs, trainee positions, and internships.",
   "footer": "Open to entry-level IT opportunities, exciting projects, and professional collaboration.",
   "portfolio": "https://pasupuleticharanraj.github.io/",
+  "linkedin": "https://www.linkedin.com/in/pasupuleti-charan-8489bb28a/",
+  "resume": "https://pasupuleticharanraj.github.io/Charanraj_Resume.pdf",
+  "contact_email": "pasupuleticharan1234@gmail.com",
   "saved_banner_avatar": "banner-avatar-source.svg",
   "avatar_url": "https://avatars.githubusercontent.com/u/159230977?v=4&size=512",
   "education": {
@@ -30,7 +33,9 @@
     "Salesforce Certified AI Associate",
     "Oracle Cloud Infrastructure 2024 Generative AI Certified Professional",
     "Red Hat Certified Enterprise Application Developer",
-    "Aviatrix Certified Engineer — Multicloud Network Associate",
+    "Aviatrix Certified Engineer — Multicloud Network Associate"
+  ],
+  "training": [
     "Wipro TalentNext — Java Full Stack"
   ],
   "technology_groups": {
@@ -45,40 +50,43 @@
       "name": "TasteAI",
       "repository": "https://github.com/charan32162/TasteAI",
       "eyebrow": "PERSONALIZED FOOD INTELLIGENCE",
+      "problem": "Food recommendations can miss personal taste, dietary limits, budgets, or trustworthy menu evidence.",
       "description": "A local-first FastAPI app pairing deterministic, preference-aware recommendations with optional, evidence-grounded AI.",
       "features": [
-        "Hard dietary and budget constraints with Taste DNA",
-        "Approved-menu RAG with citations and freshness checks",
-        "Typed, bounded agent flow; external providers disabled by default"
+        "Hard dietary and budget constraints before ranking",
+        "Approved menu evidence with provenance and freshness checks",
+        "Typed, bounded agent flow; providers disabled by default"
       ],
-      "architecture": "FastAPI · Pydantic · SQLAlchemy · SQLite / PostgreSQL",
-      "evidence": "Local-first MVP; optional AI/provider adapters are tested with mocks, not live services."
+      "architecture": "Python · FastAPI · Pydantic · SQLAlchemy · SQLite / PostgreSQL",
+      "evidence": "Main CI at HEAD failed (2026-12-18; logs unavailable); docs list an offline unit/evaluation suite. Adapters use mocks, not live services."
     },
     {
       "name": "RootLens",
       "repository": "https://github.com/charan32162/RootLens",
       "eyebrow": "INCIDENT RESPONSE & ROOT-CAUSE ANALYSIS",
+      "problem": "On-call teams must correlate disconnected alerts under pressure, while unsafe auto-fixes can worsen outages.",
       "description": "A backend platform that correlates operational signals and investigates incidents through bounded, auditable workflows.",
       "features": [
-        "PostgreSQL outbox + Redis Streams worker queue",
-        "Policy-controlled remediation with human approval gates",
-        "Fenced leases, verification loop, hash-chained audit trail"
+        "Transactional outbox and Redis Streams with fenced leases",
+        "Risk-policy checks and human approval for risky actions",
+        "Health verification with hash-chained audit records"
       ],
       "architecture": "Python · FastAPI · PostgreSQL · Redis Streams · Docker",
-      "evidence": "Reported: 295 unit tests passed; 58 integration tests passed in earlier stages; no live model evaluation."
+      "evidence": "Main CI at HEAD passed (2026-12-01); docs report 295 unit tests and 58 earlier integration tests. Model and remediation are simulated."
     },
     {
       "name": "FormaData",
       "repository": "https://github.com/charan32162/FormaData",
       "eyebrow": "REVIEWABLE CSV CLEANING",
+      "problem": "Supplier CSVs vary in headers, formats, and data quality; silent guesses can corrupt exports.",
       "description": "A CSV mapping and cleanup workflow where AI suggests mappings, a person approves them, and deterministic Python transforms rows.",
       "features": [
-        "Bounded CSV profiling and human-reviewed column mapping",
-        "Deterministic normalization, validation, and row-level quarantine",
+        "Bounded CSV profiling and human-reviewed mappings",
+        "Deterministic cleaning with row-level quarantine",
         "Clean exports plus validation and quarantine reports"
       ],
       "architecture": "React · TypeScript · Vite · FastAPI · Pydantic · pandas",
-      "evidence": "Offline mock: 30/30 mapping fields, 6/6 datasets, 30/30 transformed fields; synthetic only, not a real-model result."
+      "evidence": "Main CI at HEAD passed (2026-12-06); docs report 74 tests, 30/30 mappings, 6/6 synthetic sets, 30/30 transformations. Not production-deployed."
     }
   ]
 }

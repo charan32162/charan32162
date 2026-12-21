@@ -102,6 +102,18 @@ class SvgGenerationTests(unittest.TestCase):
             regenerated = profile.make_banner(profile_config, saved_avatar=saved)
             self.assertEqual(original, regenerated)
 
+    def test_generated_banner_retains_the_configured_saved_portrait(self) -> None:
+        root = Path(__file__).resolve().parents[1]
+        profile_config = profile.load_config(root / "config" / "profile.json")
+        saved_path = root / "config" / profile_config["saved_banner_avatar"]
+        generated_banner = (root / "assets" / "banner.svg").read_text(encoding="utf-8")
+
+        self.assertEqual(
+            profile.load_saved_avatar(saved_path),
+            profile.load_saved_avatar(root / "assets" / "banner.svg"),
+        )
+        self.assertNotIn("avatars.githubusercontent.com", generated_banner)
+
     def test_generated_svg_is_well_formed_and_reduced_motion_is_supported(self) -> None:
         document = profile.make_contributions(
             {
@@ -144,32 +156,87 @@ class ProfileContentTests(unittest.TestCase):
             Path(__file__).resolve().parents[1] / "config" / "profile.json"
         )
 
-    def test_headline_about_interests_and_availability_are_in_generated_readme(self) -> None:
+    def test_profile_links_use_public_contact_and_resume_urls(self) -> None:
         readme = profile.markdown_readme(self.profile)
 
-        self.assertIn(self.profile["headline"], readme)
-        self.assertIn(self.profile["tagline"], readme)
-        self.assertIn(self.profile["about"], readme)
-        self.assertIn(f'**Availability:** {self.profile["availability"]}', readme)
-        for interest in self.profile["career_interests"]:
-            self.assertIn(f"- {interest}", readme)
+        self.assertIn(f'href="{self.profile["portfolio"]}"', readme)
+        self.assertIn(f'href="{self.profile["linkedin"]}"', readme)
+        self.assertIn(f'href="{self.profile["resume"]}"', readme)
+        self.assertIn(f'href="mailto:{self.profile["contact_email"]}"', readme)
+        self.assertIn(f'alt="Introduction: {self.profile["about"]} Availability: {self.profile["availability"]}"', readme)
+        self.assertIn(
+            "<strong>Career focus:</strong> " + " · ".join(self.profile["career_interests"]),
+            readme,
+        )
 
-    def test_about_card_labels_interests_and_footer_uses_requested_copy(self) -> None:
+    def test_readme_sections_and_featured_projects_follow_requested_order(self) -> None:
+        readme = profile.markdown_readme(self.profile)
+        sections = [
+            "assets/banner.svg",
+            "href=\"https://pasupuleticharanraj.github.io/\"",
+            "assets/about.svg",
+            "## Featured projects",
+            "## Skills",
+            "## Education & credentials",
+            "## GitHub statistics & recent activity",
+            "assets/activity.svg",
+            "assets/footer.svg",
+        ]
+        positions = [readme.index(section) for section in sections]
+
+        self.assertEqual(positions, sorted(positions))
+        project_positions = [readme.index(f'### [{project["name"]}]') for project in self.profile["projects"]]
+        self.assertEqual(project_positions, sorted(project_positions))
+        self.assertEqual(
+            [project["name"] for project in self.profile["projects"]],
+            ["TasteAI", "RootLens", "FormaData"],
+        )
+        self.assertEqual(
+            [project["repository"] for project in self.profile["projects"]],
+            [
+                "https://github.com/charan32162/TasteAI",
+                "https://github.com/charan32162/RootLens",
+                "https://github.com/charan32162/FormaData",
+            ],
+        )
+
+    def test_education_certifications_and_training_are_distinguished(self) -> None:
+        readme = profile.markdown_readme(self.profile)
+
+        self.assertIn(self.profile["education"]["degree"], readme)
+        self.assertIn(self.profile["education"]["cgpa"], readme)
+        self.assertIn("### Certifications", readme)
+        self.assertIn("### Training", readme)
+        self.assertIn("Wipro TalentNext — Java Full Stack", readme)
+        self.assertNotIn("Wipro TalentNext — Java Full Stack", "\n".join(self.profile["certifications"]))
+
+    def test_project_summaries_include_problem_solution_stack_and_test_limits(self) -> None:
+        readme = profile.markdown_readme(self.profile)
+
+        for project in self.profile["projects"]:
+            self.assertIn(f'**Problem:** {project["problem"]}', readme)
+            self.assertIn(f'**Solution:** {project["description"]}', readme)
+            self.assertIn(f'**Stack:** {project["architecture"]}', readme)
+            self.assertIn(f'**Evidence and limits:** {project["evidence"]}', readme)
+
+    def test_about_card_and_footer_use_requested_copy(self) -> None:
         about_svg = ET.fromstring(profile.make_about(self.profile))
         about_text = " ".join(about_svg.itertext())
         footer_svg = ET.fromstring(profile.make_footer(self.profile))
         footer_text = " ".join(footer_svg.itertext())
 
-        self.assertIn("CAREER INTERESTS", about_text)
-        for interest in self.profile["career_interests"]:
-            self.assertIn(interest, about_text)
+        self.assertIn("INTRO / COMPUTER SCIENCE 2026", about_text)
+        self.assertIn(self.profile["about"], about_text)
+        self.assertIn(self.profile["availability"], about_text)
         self.assertIn(self.profile["footer"], footer_text)
 
-    def test_preview_metadata_and_alt_text_use_general_it_positioning(self) -> None:
+    def test_generated_readme_matches_profile_and_uses_general_it_positioning(self) -> None:
         readme = profile.markdown_readme(self.profile)
 
-        self.assertIn(self.profile["headline"], readme)
-        self.assertIn(self.profile["tagline"], readme)
+        committed_readme = (Path(__file__).resolve().parents[1] / "README.md").read_text(
+            encoding="utf-8"
+        )
+        self.assertEqual(readme, committed_readme)
         self.assertIn(self.profile["about"], readme)
         self.assertIn(self.profile["footer"], readme)
         preview_path = Path(__file__).resolve().parents[1] / "preview.html"
