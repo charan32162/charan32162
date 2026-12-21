@@ -25,6 +25,8 @@ from PIL import Image, ImageOps
 ROOT = Path(__file__).resolve().parents[1]
 API = "https://api.github.com"
 USER_AGENT = "charan32162-profile-generator"
+AVATAR_VECTOR_SIZE = 512
+AVATAR_VECTOR_COLORS = 128
 THEME = {
     "bg": "#0D1117",
     "panel": "#111923",
@@ -337,7 +339,7 @@ def wrap_svg_text(
 
 
 def vectorize_avatar(avatar_bytes: bytes) -> str:
-    size = 64
+    size = AVATAR_VECTOR_SIZE
     try:
         with Image.open(io.BytesIO(avatar_bytes)) as source:
             image = ImageOps.fit(
@@ -346,7 +348,7 @@ def vectorize_avatar(avatar_bytes: bytes) -> str:
                 method=Image.Resampling.LANCZOS,
             )
             quantized = image.quantize(
-                colors=32,
+                colors=AVATAR_VECTOR_COLORS,
                 method=Image.Quantize.MEDIANCUT,
             )
     except (OSError, ValueError) as error:
@@ -356,16 +358,30 @@ def vectorize_avatar(avatar_bytes: bytes) -> str:
     pixels = quantized.tobytes()
     paths: defaultdict[int, list[str]] = defaultdict(list)
     color_counts: defaultdict[int, int] = defaultdict(int)
+    active_rectangles: dict[tuple[int, int, int], int] = {}
     for y in range(size):
+        row_runs: set[tuple[int, int, int]] = set()
         x = 0
         while x < size:
             color = pixels[y * size + x]
             end = x + 1
             while end < size and pixels[y * size + end] == color:
                 end += 1
-            paths[color].append(f"M{x} {y}h{end - x}v1h-{end - x}z")
+            row_runs.add((color, x, end - x))
             color_counts[color] += end - x
             x = end
+
+        for rectangle in sorted(active_rectangles.keys() - row_runs):
+            color, x, width = rectangle
+            start_y = active_rectangles.pop(rectangle)
+            height = y - start_y
+            paths[color].append(f"M{x} {start_y}h{width}v{height}h-{width}z")
+        for rectangle in sorted(row_runs):
+            active_rectangles.setdefault(rectangle, y)
+
+    for (color, x, width), start_y in sorted(active_rectangles.items()):
+        height = size - start_y
+        paths[color].append(f"M{x} {start_y}h{width}v{height}h-{width}z")
 
     fills = []
     for color in sorted(paths, key=lambda value: color_counts[value], reverse=True):
@@ -373,8 +389,10 @@ def vectorize_avatar(avatar_bytes: bytes) -> str:
         fill = f"#{red:02x}{green:02x}{blue:02x}"
         path_data = "".join(paths[color])
         fills.append(f'<path fill="{fill}" d="{path_data}"/>')
+    scale = 196 / size
     return (
-        '<g id="avatar-vector" transform="translate(865 79) scale(3.0625)" '
+        f'<g id="avatar-vector" data-resolution="{size}" data-colors="{AVATAR_VECTOR_COLORS}" '
+        f'transform="translate(865 79) scale({scale:g})" '
         'clip-path="url(#avatar-clip)">'
         f'{"".join(fills)}</g>'
     )
@@ -408,7 +426,9 @@ def make_banner(profile: dict[str, Any], avatar_bytes: bytes) -> str:
   {text(84, 327, profile["location"], 14, THEME["muted"], 500)}
   <circle cx="963" cy="177" r="114" fill="{THEME['bg']}" stroke="{THEME['blue']}" stroke-width="2"/>
   <circle cx="963" cy="177" r="105" fill="none" stroke="{THEME['cyan']}" stroke-opacity=".65" stroke-width="1"/>
-  <clipPath id="avatar-clip"><circle cx="32" cy="32" r="32"/></clipPath>
+  <clipPath id="avatar-clip">
+    <circle cx="{AVATAR_VECTOR_SIZE / 2:g}" cy="{AVATAR_VECTOR_SIZE / 2:g}" r="{AVATAR_VECTOR_SIZE / 2:g}"/>
+  </clipPath>
   {avatar_markup}
   <circle class="pulse" cx="1075" cy="96" r="6" fill="{THEME['cyan']}"/>
   <circle class="pulse" cx="850" cy="255" r="4" fill="{THEME['blue']}"/>

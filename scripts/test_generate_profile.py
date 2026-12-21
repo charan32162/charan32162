@@ -60,23 +60,28 @@ class ActivitySummaryTests(unittest.TestCase):
 
 
 class SvgGenerationTests(unittest.TestCase):
-    def test_banner_vectorizes_the_github_avatar_without_external_image_requests(self) -> None:
+    def test_banner_uses_a_high_resolution_vector_avatar_without_external_image_requests(self) -> None:
         profile_config = profile.load_config(
             Path(__file__).resolve().parents[1] / "config" / "profile.json"
         )
-        avatar = Image.new("RGB", (8, 8))
-        for y in range(8):
-            for x in range(8):
-                avatar.putpixel((x, y), (15, 170, 210) if (x + y) % 2 else (12, 24, 40))
+        avatar = Image.new("RGB", (16, 16))
+        for y in range(16):
+            for x in range(16):
+                avatar.putpixel((x, y), (15, 170, 210) if x < 8 else (12, 24, 40))
         encoded_avatar = io.BytesIO()
-        avatar.save(encoded_avatar, format="JPEG")
+        avatar.save(encoded_avatar, format="PNG")
 
         document = profile.make_banner(profile_config, encoded_avatar.getvalue())
         root = ET.fromstring(document)
         vector = root.find(".//*[@id='avatar-vector']")
 
         self.assertIsNotNone(vector)
+        self.assertEqual(vector.get("data-resolution"), "512")
+        self.assertEqual(vector.get("data-colors"), "128")
         self.assertGreater(len(vector.findall("{http://www.w3.org/2000/svg}path")), 1)
+        fills = {path.get("fill") for path in vector.findall("{http://www.w3.org/2000/svg}path")}
+        self.assertIn("#0faad2", fills)
+        self.assertIn("#0c1828", fills)
         self.assertEqual(root.findall(".//{http://www.w3.org/2000/svg}image"), [])
         self.assertNotIn("data:image/", document)
         self.assertNotIn("avatars.githubusercontent.com", document)
