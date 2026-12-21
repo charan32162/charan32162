@@ -1,10 +1,13 @@
 from __future__ import annotations
 
+import io
 import sys
 import unittest
 import xml.etree.ElementTree as ET
 from datetime import date
 from pathlib import Path
+
+from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
@@ -57,22 +60,26 @@ class ActivitySummaryTests(unittest.TestCase):
 
 
 class SvgGenerationTests(unittest.TestCase):
-    def test_banner_uses_the_public_github_avatar_url(self) -> None:
+    def test_banner_vectorizes_the_github_avatar_without_external_image_requests(self) -> None:
         profile_config = profile.load_config(
             Path(__file__).resolve().parents[1] / "config" / "profile.json"
         )
+        avatar = Image.new("RGB", (8, 8))
+        for y in range(8):
+            for x in range(8):
+                avatar.putpixel((x, y), (15, 170, 210) if (x + y) % 2 else (12, 24, 40))
+        encoded_avatar = io.BytesIO()
+        avatar.save(encoded_avatar, format="JPEG")
 
-        document = profile.make_banner(profile_config)
+        document = profile.make_banner(profile_config, encoded_avatar.getvalue())
         root = ET.fromstring(document)
-        image = root.find("{http://www.w3.org/2000/svg}image")
+        vector = root.find(".//*[@id='avatar-vector']")
 
-        self.assertIsNotNone(image)
-        expected_avatar = (
-            f'https://raw.githubusercontent.com/{profile_config["username"]}/'
-            f'{profile_config["username"]}/main/assets/avatar.jpg'
-        )
-        self.assertEqual(image.get("href"), expected_avatar)
+        self.assertIsNotNone(vector)
+        self.assertGreater(len(vector.findall("{http://www.w3.org/2000/svg}path")), 1)
+        self.assertEqual(root.findall(".//{http://www.w3.org/2000/svg}image"), [])
         self.assertNotIn("data:image/", document)
+        self.assertNotIn("avatars.githubusercontent.com", document)
 
     def test_generated_svg_is_well_formed_and_reduced_motion_is_supported(self) -> None:
         document = profile.make_contributions(

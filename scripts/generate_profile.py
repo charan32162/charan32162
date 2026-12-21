@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import html
+import io
 import json
 import os
 import re
@@ -17,6 +18,8 @@ from collections import defaultdict
 from datetime import date, datetime, time, timedelta, timezone
 from pathlib import Path
 from typing import Any
+
+from PIL import Image, ImageOps
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -333,12 +336,53 @@ def wrap_svg_text(
     return f'<text x="{x}" y="{y}" font-size="{size}" fill="{fill}" font-weight="{weight}">{spans}</text>'
 
 
-def make_banner(profile: dict[str, Any]) -> str:
-    name = escape(profile["name"])
-    avatar_url = (
-        f'https://raw.githubusercontent.com/{urllib.parse.quote(profile["username"])}/'
-        f'{urllib.parse.quote(profile["username"])}/main/assets/avatar.jpg'
+def vectorize_avatar(avatar_bytes: bytes) -> str:
+    size = 64
+    try:
+        with Image.open(io.BytesIO(avatar_bytes)) as source:
+            image = ImageOps.fit(
+                source.convert("RGB"),
+                (size, size),
+                method=Image.Resampling.LANCZOS,
+            )
+            quantized = image.quantize(
+                colors=32,
+                method=Image.Quantize.MEDIANCUT,
+            )
+    except (OSError, ValueError) as error:
+        raise RuntimeError(f"Could not convert the GitHub profile image to SVG: {error}") from error
+
+    palette = quantized.getpalette()
+    pixels = quantized.tobytes()
+    paths: defaultdict[int, list[str]] = defaultdict(list)
+    color_counts: defaultdict[int, int] = defaultdict(int)
+    for y in range(size):
+        x = 0
+        while x < size:
+            color = pixels[y * size + x]
+            end = x + 1
+            while end < size and pixels[y * size + end] == color:
+                end += 1
+            paths[color].append(f"M{x} {y}h{end - x}v1h-{end - x}z")
+            color_counts[color] += end - x
+            x = end
+
+    fills = []
+    for color in sorted(paths, key=lambda value: color_counts[value], reverse=True):
+        red, green, blue = palette[color * 3 : color * 3 + 3]
+        fill = f"#{red:02x}{green:02x}{blue:02x}"
+        path_data = "".join(paths[color])
+        fills.append(f'<path fill="{fill}" d="{path_data}"/>')
+    return (
+        '<g id="avatar-vector" transform="translate(865 79) scale(3.0625)" '
+        'clip-path="url(#avatar-clip)">'
+        f'{"".join(fills)}</g>'
     )
+
+
+def make_banner(profile: dict[str, Any], avatar_bytes: bytes) -> str:
+    name = escape(profile["name"])
+    avatar_markup = vectorize_avatar(avatar_bytes)
     body = f"""<rect width="1200" height="360" rx="24" fill="url(#bg)"/>
   <rect width="1200" height="360" rx="24" fill="url(#grid)"/>
   <path d="M0 302H500L558 244H735" fill="none" stroke="{THEME['blue']}" stroke-opacity=".35"/>
@@ -364,8 +408,8 @@ def make_banner(profile: dict[str, Any]) -> str:
   {text(84, 327, profile["location"], 14, THEME["muted"], 500)}
   <circle cx="963" cy="177" r="114" fill="{THEME['bg']}" stroke="{THEME['blue']}" stroke-width="2"/>
   <circle cx="963" cy="177" r="105" fill="none" stroke="{THEME['cyan']}" stroke-opacity=".65" stroke-width="1"/>
-  <clipPath id="avatar-clip"><circle cx="963" cy="177" r="98"/></clipPath>
-  <image x="865" y="79" width="196" height="196" preserveAspectRatio="xMidYMid slice" clip-path="url(#avatar-clip)" href="{escape(avatar_url)}" xlink:href="{escape(avatar_url)}"/>
+  <clipPath id="avatar-clip"><circle cx="32" cy="32" r="32"/></clipPath>
+  {avatar_markup}
   <circle class="pulse" cx="1075" cy="96" r="6" fill="{THEME['cyan']}"/>
   <circle class="pulse" cx="850" cy="255" r="4" fill="{THEME['blue']}"/>
   {text(963, 324, "CS GRADUATE  /  SOFTWARE  /  IT", 11, THEME["muted"], 600, 'text-anchor="middle" class="mono" letter-spacing="1.2"')}
@@ -693,12 +737,9 @@ def generate(config_path: Path, output_root: Path, token: str, today: date | Non
         raise RuntimeError(f"Unsupported GitHub profile image type: {avatar_type}")
     assets = output_root / "assets"
     assets.mkdir(parents=True, exist_ok=True)
-    avatar_path = assets / "avatar.jpg"
-    avatar_path.write_bytes(avatar_bytes)
     outputs: list[Path] = []
-    outputs.append(avatar_path)
     generated = {
-        assets / "banner.svg": make_banner(profile),
+        assets / "banner.svg": make_banner(profile, avatar_bytes),
         assets / "about.svg": make_about(profile),
         assets / "tech-stack.svg": make_tech_stack(profile),
         assets / "stats.svg": make_stats(stats, profile["username"]),
