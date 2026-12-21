@@ -1,0 +1,83 @@
+{
+  "username": "charan32162",
+  "name": "Pasupuleti Charanraj",
+  "headline": "Computer Science Graduate | Software Developer | Open to IT Opportunities",
+  "tagline": "Passionate about technology, problem-solving, and building practical software solutions.",
+  "about": "I am a 2026 Computer Science and Engineering graduate from KL University with a CGPA of 9.21/10. I have hands-on project experience in software development, artificial intelligence, backend engineering, web technologies, databases, and cloud fundamentals. I am eager to learn new technologies, contribute to real-world projects, and grow as an IT professional.",
+  "career_interests": [
+    "Software Development",
+    "AI and Machine Learning",
+    "Backend and Full-Stack Development",
+    "Data Engineering and Analytics",
+    "Cloud and DevOps",
+    "Software Testing and Automation",
+    "Other entry-level IT opportunities"
+  ],
+  "location": "Andhra Pradesh, India",
+  "availability": "Open to full-time jobs, graduate programs, trainee positions, and internships.",
+  "footer": "Open to entry-level IT opportunities, exciting projects, and professional collaboration.",
+  "portfolio": "https://pasupuleticharanraj.github.io/",
+  "avatar_url": "https://avatars.githubusercontent.com/u/159230977?v=4",
+  "education": {
+    "degree": "B.Tech in Computer Science and Engineering",
+    "institution": "KL University",
+    "years": "2022–2026",
+    "cgpa": "9.21 / 10"
+  },
+  "certifications": [
+    "AWS Certified Cloud Practitioner",
+    "Salesforce Certified AI Associate",
+    "Oracle Cloud Infrastructure 2024 Generative AI Certified Professional",
+    "Red Hat Certified Enterprise Application Developer",
+    "Aviatrix Certified Engineer — Multicloud Network Associate",
+    "Wipro TalentNext — Java Full Stack"
+  ],
+  "technology_groups": {
+    "Languages": ["Python", "Java", "SQL", "TypeScript"],
+    "Backend & AI": ["FastAPI", "REST APIs", "Pydantic", "SQLAlchemy", "RAG", "LLM applications", "AI agents", "LangGraph", "Embeddings"],
+    "Data": ["PostgreSQL", "MySQL", "SQLite", "Redis"],
+    "Frontend": ["React", "Vite", "Tailwind CSS"],
+    "Cloud & tooling": ["Docker", "Git", "GitHub Actions", "Linux", "AWS"]
+  },
+  "projects": [
+    {
+      "name": "TasteAI",
+      "repository": "https://github.com/charan32162/TasteAI",
+      "eyebrow": "PERSONALIZED FOOD INTELLIGENCE",
+      "description": "A local-first FastAPI app pairing deterministic, preference-aware recommendations with optional, evidence-grounded AI.",
+      "features": [
+        "Hard dietary and budget constraints with Taste DNA",
+        "Approved-menu RAG with citations and freshness checks",
+        "Typed, bounded agent flow; external providers disabled by default"
+      ],
+      "architecture": "FastAPI · Pydantic · SQLAlchemy · SQLite / PostgreSQL",
+      "evidence": "Local-first MVP; optional AI/provider adapters are tested with mocks, not live services."
+    },
+    {
+      "name": "RootLens",
+      "repository": "https://github.com/charan32162/RootLens",
+      "eyebrow": "INCIDENT RESPONSE & ROOT-CAUSE ANALYSIS",
+      "description": "A backend platform that correlates operational signals and investigates incidents through bounded, auditable workflows.",
+      "features": [
+        "PostgreSQL outbox + Redis Streams worker queue",
+        "Policy-controlled remediation with human approval gates",
+        "Fenced leases, verification loop, hash-chained audit trail"
+      ],
+      "architecture": "Python · FastAPI · PostgreSQL · Redis Streams · Docker",
+      "evidence": "Reported: 295 unit tests passed; 58 integration tests passed in earlier stages; no live model evaluation."
+    },
+    {
+      "name": "FormaData",
+      "repository": "https://github.com/charan32162/FormaData",
+      "eyebrow": "REVIEWABLE CSV CLEANING",
+      "description": "A CSV mapping and cleanup workflow where AI suggests mappings, a person approves them, and deterministic Python transforms rows.",
+      "features": [
+        "Bounded CSV profiling and human-reviewed column mapping",
+        "Deterministic normalization, validation, and row-level quarantine",
+        "Clean exports plus validation and quarantine reports"
+      ],
+      "architecture": "React · TypeScript · Vite · FastAPI · Pydantic · pandas",
+      "evidence": "Offline mock: 30/30 mapping fields, 6/6 datasets, 30/30 transformed fields; synthetic only, not a real-model result."
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-labelledby="title desc" width="1100" height="116" viewBox="0 0 1100 116" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Open to entry-level IT opportunities</title>
+  <desc id="desc">Open to entry-level IT opportunities, exciting projects, and professional collaboration.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0D1117"/><stop offset="1" stop-color="#101D2D"/></linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#4EA1FF"/><stop offset="1" stop-color="#55E6E0"/></linearGradient>
+    <linearGradient id="glow" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#4EA1FF" stop-opacity=".02"/><stop offset="1" stop-color="#55E6E0" stop-opacity=".17"/></linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#8ab7df" stroke-opacity=".055" stroke-width="1"/></pattern>
+    <style>
+      text { font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+      .muted { fill: #9BAEC2; }
+      .small { font-size: 13px; }
+      .label { font-size: 12px; font-weight: 700; letter-spacing: 1.6px; }
+      .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 2.8s ease-in-out infinite; }
+      .reveal { animation: reveal .6s ease both; }
+      @keyframes pulse { 0%,100% { opacity: .35; transform: scale(.85); } 50% { opacity: 1; transform: scale(1.13); } }
+      @keyframes reveal { from { opacity: .15; } to { opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) { .pulse, .reveal { animation: none !important; } }
+    </style>
+    <filter id="soft-glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="8" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="1100" height="116" rx="20" fill="url(#bg)" stroke="#263445"/>
+  <rect width="1100" height="116" rx="20" fill="url(#grid)"/>
+  <path d="M30 58H154L180 32H298" stroke="#4EA1FF" stroke-opacity=".55" fill="none"/>
+  <path d="M802 81H924L948 57H1070" stroke="#55E6E0" stroke-opacity=".55" fill="none"/>
+  <circle class="pulse" cx="155" cy="58" r="3" fill="#55E6E0"/>
+  <circle class="pulse" cx="948" cy="57" r="3" fill="#4EA1FF"/>
+  <text x="550" y="52" font-size="20" fill="#E6EDF3" font-weight="680" text-anchor="middle">Thanks for exploring my work.</text>
+  <text x="550" y="80" font-size="13" fill="#9BAEC2" font-weight="500" text-anchor="middle">Open to entry-level IT opportunities, exciting projects, and professional collaboration.</text>
+</svg>
