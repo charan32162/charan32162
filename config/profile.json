@@ -58,7 +58,7 @@
         "Typed, bounded agent flow; providers disabled by default"
       ],
       "architecture": "Python · FastAPI · Pydantic · SQLAlchemy · SQLite / PostgreSQL",
-      "evidence": "Main CI at HEAD failed (2026-12-18; logs unavailable); docs list an offline unit/evaluation suite. Adapters use mocks, not live services."
+      "evidence": "Main CI passed (2026-12-21, commit c13cd86; offline checks, PostgreSQL migrations, container validation; run 50750256046). Provider adapters are mocks; live services are not verified."
     },
     {
       "name": "RootLens",

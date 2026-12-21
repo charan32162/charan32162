@@ -31,6 +31,6 @@
   <text x="878" y="48" font-size="10" fill="#9BAEC2" font-weight="700" class="mono" letter-spacing="1.4">ARCHITECTURE</text>
   <text x="878" y="79" font-size="11" fill="#E6EDF3" font-weight="550"><tspan x="878" dy="0">Python · FastAPI · Pydantic · SQLAlchemy ·</tspan><tspan x="878" dy="15">SQLite / PostgreSQL</tspan></text>
   <text x="878" y="122" font-size="10" fill="#4EA1FF" font-weight="700" class="mono" letter-spacing="1.4">VERIFIED SCOPE</text>
-  <text x="878" y="149" font-size="11" fill="#9BAEC2" font-weight="500"><tspan x="878" dy="0">Main CI at HEAD failed (2026-12-18; logs</tspan><tspan x="878" dy="15">unavailable); docs list an offline</tspan><tspan x="878" dy="15">unit/evaluation suite. Adapters use mocks,</tspan><tspan x="878" dy="15">not live services.</tspan></text>
+  <text x="878" y="149" font-size="11" fill="#9BAEC2" font-weight="500"><tspan x="878" dy="0">Main CI passed (2026-12-21, commit c13cd86;</tspan><tspan x="878" dy="15">offline checks, PostgreSQL migrations,</tspan><tspan x="878" dy="15">container validation; run 50750256046).</tspan><tspan x="878" dy="15">Provider adapters are mocks; live services</tspan><tspan x="878" dy="15">are not verified.</tspan></text>
   <text x="878" y="230" font-size="10" fill="#4EA1FF" font-weight="700" class="mono" letter-spacing="1">OPEN PROJECT  ↗</text>
 </svg>

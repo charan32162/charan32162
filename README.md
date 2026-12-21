@@ -35,7 +35,7 @@
 **Solution:** A local-first FastAPI app pairing deterministic, preference-aware recommendations with optional, evidence-grounded AI.<br>
 **Engineering wins:** Hard dietary and budget constraints before ranking · Approved menu evidence with provenance and freshness checks · Typed, bounded agent flow; providers disabled by default<br>
 **Stack:** Python · FastAPI · Pydantic · SQLAlchemy · SQLite / PostgreSQL<br>
-**Evidence and limits:** Main CI at HEAD failed (2026-12-18; logs unavailable); docs list an offline unit/evaluation suite. Adapters use mocks, not live services.
+**Evidence and limits:** Main CI passed (2026-12-21, commit c13cd86; offline checks, PostgreSQL migrations, container validation; run 50750256046). Provider adapters are mocks; live services are not verified.
 
 ### [RootLens](https://github.com/charan32162/RootLens)
 
