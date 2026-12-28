@@ -88,10 +88,6 @@
 </p>
 
 <p align="center">
-  <img src="assets/contributions.svg" alt="Animated GitHub contribution calendar for the trailing year" width="100%" />
-</p>
-
-<p align="center">
   <img src="assets/activity.svg" alt="Recent public GitHub activity for the past 14 days" width="100%" />
 </p>
 

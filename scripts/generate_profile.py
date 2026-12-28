@@ -552,42 +552,10 @@ def make_languages(stats: dict[str, Any]) -> str:
     return svg_document(1100, 250, "Most-used programming languages", "Language proportions calculated from public source bytes in owned non-fork repositories.", "".join(body))
 
 
-def make_contributions(stats: dict[str, Any]) -> str:
-    day_map = {item["date"]: int(item["count"]) for item in stats["contributions"]["days"]}
-    counts = [count for count in day_map.values()]
-    maximum = max(counts, default=0)
-    color_levels = ["#17212D", "#12384A", "#12616C", "#1B91A1", THEME["cyan"]]
-    body = [f'<rect width="1200" height="222" rx="20" fill="url(#bg)" stroke="{THEME["line"]}"/>',
-            f'<rect width="1200" height="222" rx="20" fill="url(#grid)"/>',
-            text(30, 38, "CONTRIBUTION MAP / 05", 12, THEME["cyan"], 700, 'class="mono" letter-spacing="1.6"'),
-            text(30, 67, f'Public activity · trailing 365 days · {stats["window_start"]} — {stats["today"]}', 14, THEME["muted"], 500)]
-    cell = 12
-    gap = 4
-    x0 = 34
-    y0 = 91
-    for index, (day_text, count) in enumerate(sorted(day_map.items())):
-        day = date.fromisoformat(day_text)
-        week = int((day - date.fromisoformat(stats["window_start"])).days + date.fromisoformat(stats["window_start"]).weekday()) // 7
-        x = x0 + week * (cell + gap)
-        y = y0 + day.weekday() * (cell + gap)
-        level = 0 if count == 0 or maximum == 0 else min(4, 1 + int(4 * count / (maximum + 1)))
-        delay = (week % 17) * 0.035
-        body.append(
-            f'<rect class="reveal" style="animation-delay:{delay:.3f}s" x="{x}" y="{y}" width="{cell}" height="{cell}" rx="3" '
-            f'fill="{color_levels[level]}" aria-label="{day_text}: {count} contributions"><title>{day_text}: {count} contributions</title></rect>'
-        )
-    body.append(text(34, 207, "Less", 10, THEME["muted"]))
-    for index, color in enumerate(color_levels):
-        body.append(f'<rect x="{76 + index * 17}" y="197" width="11" height="11" rx="3" fill="{color}"/>')
-    body.append(text(180, 207, "More", 10, THEME["muted"]))
-    body.append(text(912, 207, f'{stats["contributions"]["total"]} contributions · GitHub GraphQL API', 10, THEME["muted"], 500, 'class="mono"'))
-    return svg_document(1200, 222, "Contribution activity calendar", "Daily public GitHub contributions for the trailing 365 days. Motion is disabled for reduced-motion preferences.", "".join(body))
-
-
 def make_activity(stats: dict[str, Any]) -> str:
     body = [f'<rect width="1100" height="300" rx="20" fill="url(#bg)" stroke="{THEME["line"]}"/>',
             f'<rect width="1100" height="300" rx="20" fill="url(#grid)"/>',
-            text(30, 38, "RECENT PUBLIC ACTIVITY / 06", 12, THEME["cyan"], 700, 'class="mono" letter-spacing="1.6"'),
+            text(30, 38, "RECENT PUBLIC ACTIVITY / 05", 12, THEME["cyan"], 700, 'class="mono" letter-spacing="1.6"'),
             text(30, 66, "Latest events from the past 14 days.", 17, THEME["text"], 600)]
     activity = stats["activity"]
     if not activity:
@@ -725,10 +693,6 @@ def markdown_readme(profile: dict[str, Any]) -> str:
 </p>
 
 <p align="center">
-  <img src="assets/contributions.svg" alt="Animated GitHub contribution calendar for the trailing year" width="100%" />
-</p>
-
-<p align="center">
   <img src="assets/activity.svg" alt="Recent public GitHub activity for the past 14 days" width="100%" />
 </p>
 
@@ -766,7 +730,6 @@ def generate(config_path: Path, output_root: Path, token: str, today: date | Non
         assets / "tech-stack.svg": make_tech_stack(profile),
         assets / "stats.svg": make_stats(stats, profile["username"]),
         assets / "languages.svg": make_languages(stats),
-        assets / "contributions.svg": make_contributions(stats),
         assets / "activity.svg": make_activity(stats),
         assets / "footer.svg": make_footer(profile),
     }

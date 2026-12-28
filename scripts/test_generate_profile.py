@@ -115,23 +115,12 @@ class SvgGenerationTests(unittest.TestCase):
         self.assertNotIn("avatars.githubusercontent.com", generated_banner)
 
     def test_generated_svg_is_well_formed_and_reduced_motion_is_supported(self) -> None:
-        document = profile.make_contributions(
-            {
-                "window_start": "2026-12-01",
-                "today": "2026-12-21",
-                "contributions": {
-                    "total": 1,
-                    "current_streak": 1,
-                    "longest_streak": 1,
-                    "days": [{"date": "2026-12-21", "count": 1}],
-                },
-            }
-        )
+        document = profile.make_activity({"activity": []})
         root = ET.fromstring(document)
 
         self.assertEqual(root.tag, "{http://www.w3.org/2000/svg}svg")
         self.assertIn("prefers-reduced-motion: reduce", document)
-        self.assertIn("2026-12-21: 1 contributions", document)
+        self.assertIn("RECENT PUBLIC ACTIVITY / 05", document)
 
     def test_project_cards_escape_dynamic_content(self) -> None:
         project = {
@@ -181,6 +170,7 @@ class ProfileContentTests(unittest.TestCase):
 
     def test_readme_sections_and_featured_projects_follow_requested_order(self) -> None:
         readme = profile.markdown_readme(self.profile)
+        self.assertNotIn("assets/contributions.svg", readme)
         sections = [
             "assets/banner.svg",
             "href=\"https://pasupuleticharanraj.github.io/\"",
@@ -189,6 +179,8 @@ class ProfileContentTests(unittest.TestCase):
             "## Skills",
             "## Education & credentials",
             "## GitHub statistics & recent activity",
+            "assets/stats.svg",
+            "assets/languages.svg",
             "assets/activity.svg",
             "assets/footer.svg",
         ]
